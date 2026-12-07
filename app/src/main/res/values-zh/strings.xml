@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">AirMouse</string>
+    <string name="copyright_notice">© 2026 Jashed</string>
+    <string name="tab_overview">概览</string>
+    <string name="tab_trackpad">触控板</string>
+    <string name="tab_keyboard">键盘</string>
+    <string name="tab_present">演示</string>
+    <string name="tab_devices">设备</string>
+    <string name="title_overview">概览</string>
+    <string name="title_settings">设置</string>
+    <string name="status_offline">离线</string>
+    <string name="action_stop_release">停止</string>
+</resources>

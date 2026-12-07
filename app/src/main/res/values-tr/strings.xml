@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">AirMouse</string>
+    <string name="copyright_notice">© 2026 Jashed</string>
+    <string name="tab_overview">Genel Bakış</string>
+    <string name="tab_trackpad">İzleme Dörtgeni</string>
+    <string name="tab_keyboard">Klavye</string>
+    <string name="tab_present">Sunum</string>
+    <string name="tab_devices">Cihazlar</string>
+    <string name="title_overview">Genel Bakış</string>
+    <string name="title_settings">Ayarlar</string>
+    <string name="status_offline">Çevrimdışı</string>
+    <string name="action_stop_release">Durdur</string>
+</resources>

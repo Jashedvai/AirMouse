@@ -1,0 +1,1128 @@
+Jashed, তুমি যে অ্যাপটির বর্ণনা দিয়েছ, সেটিকে শুধু Bluetooth Mouse বানালে হবে না। এটিকে একটি **Complete Android-to-PC Universal Remote & HID Controller** হিসেবে তৈরি করা উচিত।
+
+তোমার মূল লক্ষ্য হবে:
+
+- ফোন দিয়ে PC-এর Mouse, Keyboard ও Trackpad নিয়ন্ত্রণ।
+- PowerPoint, Google Slides এবং অন্যান্য presentation software নিয়ন্ত্রণ।
+- Smart TV ও Android TV Box নিয়ন্ত্রণ।
+- Bluetooth, Wi-Fi এবং IP Address দিয়ে সংযোগ।
+- Bluetooth HID ব্যবহার করলে PC-তে কোনো অ্যাপ ইনস্টল করতে হবে না।
+- Wi-Fi দিয়ে উন্নত Remote Control ব্যবহার করতে চাইলে PC-তে একটি ঐচ্ছিক receiver/server থাকবে।
+- একাধিক PC, Laptop, TV ও অন্যান্য supported device-এর মধ্যে সহজে switch করা।
+- সম্পূর্ণ offline Bluetooth operation এবং local-network operation।
+
+## **১. তোমার আগের প্রজেক্টগুলোর সঙ্গে মিলিয়ে যা পেয়েছি**
+
+আগের কথোপকথন ও পাওয়া project history পরীক্ষা করেছি।
+
+| আগের প্রজেক্ট                        | সংশ্লিষ্টতা                                                                                                |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| FURY Launcher                        | Android customization; AirMouse-এর সরাসরি কাজ নয়                                                           |
+| PanelFlow AI                         | Android floating controls ও touch interaction আছে, কিন্তু PC HID remote নয়                                 |
+| LIQUID WAVE                          | Android application architecture; সরাসরি সম্পর্ক নেই                                                       |
+| Jashed Interactive Digital Workspace | PC-style interface ও desktop interaction আছে, কিন্তু ফোনকে Bluetooth mouse বানানোর requirement পাওয়া যায়নি |
+| NOVA                                 | Cross-platform application architecture; সরাসরি AirMouse project নয়                                        |
+
+**ফলাফল:** পাওয়া পুরোনো project history-তে তুমি আগে আলাদা করে AirMouse, Bluetooth HID Mouse, PC Keyboard Remote বা PPT Clicker তৈরি করার স্পষ্ট নির্দেশ দিয়েছ—এমন প্রমাণ পাইনি।
+
+তাই এটিকে একটি নতুন, স্বতন্ত্র project হিসেবে নির্ধারণ করব।
+
+## **২. GitHub research: existing open-source implementations**
+
+আমি কয়েকটি সরাসরি প্রাসঙ্গিক GitHub project পেয়েছি। এগুলো আমাদের অ্যাপের architecture, feature coverage এবং implementation যাচাইয়ের reference হবে।
+
+[手机模拟鼠标键盘 Bluetooth Keyboard Mouse v6.10.3](https://images.openai.com/static-rsc-4/xeYPdwbjduDUwClVPKAcX3Y6_UunrhpsoIFLqPVbMh7rcB4AN77KusvFFUV5zasI1KcYQr-hqmdwaULHZaRVYziig5TZUbukNTAS2uSg_d9RBVsnAvZ1gTEUBEvio_GVWIscdXQbPYFtgc1Mt9yzwYDRdVzn_aLtVc4h_1odGvs?purpose=inline)
+
+**1. [KuneLab Kontroller](https://github.com/Kunelab/kontroller?utm_source=chatgpt.com)**
+
+High priority reference
+
+- Bluetooth HID mouse ও keyboard
+- PC-তে কোনো software লাগে না
+- Windows, macOS, Linux ও TV
+- Android 9+ এবং HID firmware support
+
+[Mẹo sử dụng điện thoại Android thành chuột, bàn phím Bluetooth độc lạ](https://images.openai.com/static-rsc-4/iqaxtCYE06olaxeW9z-m--IRB5hl9rNc-KwdfeBTjJ7U0omVUXN-w4x0QT7TortZEVHXUv9A2dKeu6COYS23JSkinn2bjKZM7DiA7bcyfcuYJWRadZFXPkJqtvqhM4Gt2Mx6LojLed-sBd7n5sIjplOJFDnrVi0SZjXCGfGBO6M?purpose=inline)
+
+**2. [Beckon](https://github.com/omsingh02/beckon?utm_source=chatgpt.com)**
+
+High priority reference
+
+- Bluetooth ও encrypted Wi-Fi
+- Android client + Rust desktop server
+- Windows, Linux ও macOS input integration
+- Local network control
+
+[Mẹo sử dụng điện thoại Android thành chuột, bàn phím Bluetooth độc lạ](https://images.openai.com/static-rsc-4/0g4fQZU5MxJu9puTtv2JUMfch8J8PYm3JIIWAAEjDh-hSGcmndNCjx0DMKkd7eUi4azS8JsQO-W9IHeBut9gmbWWBsFHK7mShPp1IpmQVxwsIPVOogt71bxl73t4-_nDsf_i2Ub0ryz1iRpK-U8kDVNgwnO7DBf39QZ2y8izXSk?purpose=inline)
+
+**3. [Android BT Remote](https://github.com/jqssun/android-bt-remote?utm_source=chatgpt.com)**
+
+- Serverless Bluetooth HID
+- Mouse, keyboard ও media controls
+- Windows, Mac, Linux, Android TV
+- GPL-3.0 license
+
+[Kako da koristite svoj Android telefon kao Bluetooth miš ili tastaturu](https://images.openai.com/static-rsc-4/46d1GUGXLJ-ACeYP7YSTMPCcmFyw4-rSzy_ZPi5NUPh2t_W9rO-CVYI2PgS6X2xgUW7bFwpKgTV4vxGnLaGSxukQz_QfSwsuESH_Xgj68dhZcWH0888FStRv7Y8tZiO4TBREKowSg5jAeVeE2B6X_KPozt5NkNwyr8bjb5PnFOs?purpose=inline)
+
+**4. [PhonePad](https://github.com/Tygb99/phonepad?utm_source=chatgpt.com)**
+
+- Bluetooth trackpad
+- Windows ও macOS
+- Standard HID device
+- GPL-3.0-or-later
+
+[Las 9 mejores apps bluetooth en Android](https://images.openai.com/static-rsc-4/2K3rCU55Ayl-3b0_6DMZKYHYsZ-wkJ-CzczynATfSH_hiUo_QfDNzsSNKmrHrWmNDkF6yQu3Ysu9BTxkbq8D1aIvhkd-WRG8bhAgVkNmjnZlWtHpmScD9h2__OAHFeqkMzzecKQOZpwQBUteBYsjCrdEWzKJf29op1Jsg8Z05_w?purpose=inline)
+
+**5. [Open BT Keyboard & Mouse](https://github.com/0xrushi/Open-Bluetooth-Keyboard-And-Mouse?utm_source=chatgpt.com)**
+
+- Two-axis scrolling
+- Custom macro buttons
+- Keyboard shortcuts
+- Serverless Bluetooth
+
+[Cara Menjadikan HP Android Sebagai Mouse & Keyboard](https://images.openai.com/static-rsc-4/KOrv9yCDofykAbR38Amm9_M4-KBaPHRsoC43qYZK1EZ81V-XKlCyB28WyztkuCxeI7Mu-3kxdJAIsPKEsxz3sIhfwq3UPTgp3tpwXannoLlpcQBZb8hgB-92Icehkcgh_F8hDM6DqKI0_-s96-58ievKNMO2r86ucW1R-XLpDK8?purpose=inline)
+
+**6. [Lifegence Remote Mouse](https://github.com/lifegence/lifegence-remote-mouse?utm_source=chatgpt.com)**
+
+- Wi-Fi WebSocket
+- QR pairing
+- Portable Windows server
+- Mouse, click ও scrolling
+
+[Monect PC Remote for Android Free Download](https://images.openai.com/static-rsc-4/lhVWio6MptVN1_9FBSweNhI1xM5FqqokxugZmxvMpD5_ZAthda3lun6sVI2pJ2ZBo670-8CV9Y8kTeOSCM9fPNjSA3AAgeLC0WeDHkMhY-jSXUkWY4xJDMRNZ0H3Yz_dWVsVPqiwGalyG8rWU5hofw56nSlk9HpRFFMABBLg-RU?purpose=inline)
+
+**7. [PC Remote Control by Mobile](https://github.com/sajolkk/pc-remote-control-by-mobile?utm_source=chatgpt.com)**
+
+- PC discovery ও QR pairing
+- Windows power controls
+- App/window management
+- Screen streaming ও remote input
+
+আরও দুটি গুরুত্বপূর্ণ reference:
+
+- [Bluetooth Control](https://github.com/smttgt/bluetooth-control?utm_source=chatgpt.com) — serverless universal Bluetooth HID implementation.
+- [Bluke](https://github.com/arnav-kr/Bluke?utm_source=chatgpt.com) — Bluetooth keyboard, trackpad ও gamepad।
+
+**গুরুত্বপূর্ণ:** এগুলোকে সরাসরি কপি করে এক অ্যাপে জুড়ে দেওয়া যাবে না। প্রতিটি repository-এর license, dependencies, maintenance, open issues এবং security history পরীক্ষা করে প্রয়োজন অনুযায়ী implementation reference নিতে হবে। শুধু README দেখে কোনো repository bug-free বা secure প্রমাণিত হয় না।
+
+## **৩. Bluetooth, Wi-Fi ও IP Address — কীভাবে একসঙ্গে কাজ করবে?**
+
+এটাই তোমার অ্যাপের সবচেয়ে গুরুত্বপূর্ণ architectural decision।
+
+**Mode A — Bluetooth HID**
+
+PC software required: NO
+
+[How To Use Your Smartphone As A Wireless Mouse Or Keyboard](https://images.openai.com/static-rsc-4/RX8wtxLvKq5oe3108XYfX5WatzGpb-YVsBSfBlWUFGxvRXln0yoFlygi9v9_xhnpRv-4qofb1is6--BNeOGYmVKMW8G2xXxmVoG_qIHV8RSM1XFoPF77uOYhfQxRY-Wnb1XmfqHqnh10_AuvLEy99nQkqrEkejWTMRViqmtH9LY?purpose=inline)
+
+[alibaba.com](https://www.alibaba.com/product-insights/how-to-use-your-smartphone-as-a-wireless-mouse-or-keyboard.html?utm_source=chatgpt.com)
+
+**Android Phone**
+
+**Bluetooth HID**
+
+**PC / Mac / TV**
+
+- PC-তে installer, server বা receiver নেই।
+- ফোন নিজেই mouse ও keyboard হিসেবে কাজ করবে।
+- Internet বা Wi-Fi প্রয়োজন নেই।
+- Bluetooth pairing একবার করলেই হবে।
+
+  **Mode B — Wi-Fi / IP Remote**
+
+  PC receiver required
+
+  [WiFi Mouse: Wireless Mouse, Keyboard, Smart Clipboard & AI Productivity Tools](https://images.openai.com/static-rsc-4/0XAYALYAbEdwTLvRa5fVsZEJgb5-tFqfzCobeKgmaRZdhAObI6Ga9tJZPxJ5y5xogK72t64iIH-sLGXXiXekQITdz7_bKFAZQY6iV--0LQc4s5xnYYPpm-DfALAGnGlqJAQhFcjic2WzK8LtanboAMR6aLHxHOWO3xXyDZKVDa0?purpose=inline)
+
+  [wifimouse.necta.us](https://wifimouse.necta.us/?utm_source=chatgpt.com)
+
+  **Android Phone**
+
+  **Encrypted LAN Connection / IP**
+
+  **PC Receiver**
+- একই Wi-Fi network অথবা mobile hotspot।
+- Manual IP ও port দিয়ে connect।
+- QR code দিয়ে automatic pairing।
+- PC-তে portable EXE বা standalone server চালাতে হবে।
+- Installer বাধ্যতামূলক নয়।
+
+  **Mode C — Automatic Hybrid**
+
+  Recommended
+- Bluetooth HID প্রথম পছন্দ।
+- Bluetooth unavailable হলে Wi-Fi option।
+- Wi-Fi connection হারালে Bluetooth-এ switch করার সুবিধা।
+- প্রতিটি device-এর connection profile আলাদা।
+
+**একটি বাস্তব সীমাবদ্ধতা:** Wi-Fi দিয়ে PC-তে keyboard/mouse input পাঠাতে হলে PC-তে কোনো receiver বা compatible built-in service প্রয়োজন। শুধু IP address জানলেই Android ফোন সরাসরি Windows/macOS-এর system cursor নিয়ন্ত্রণ করতে পারবে না। Bluetooth HID-তে এই সমস্যা নেই।
+
+আরও একটি বিষয়: Android 9+ হলেই সব ফোনে Bluetooth HID কাজ করবে না। ফোনের firmware-এ HID Device profile থাকতে হবে। Android-এর official `BluetoothHidDevice` API-তে registration ও connection lifecycle-ও সঠিকভাবে পরিচালনা করতে হয়।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers+2
+
+
+
+## **৪. Complete feature specification — AirMouse**
+
+আমি নিচের ফিচারগুলোকে final product scope হিসেবে নির্ধারণ করছি।
+
+### **A. Mouse & Trackpad**
+
+[El Trackpad verwandelt iPhone in ein Mac-Trackpad | Mac Life](https://images.openai.com/static-rsc-4/0Fcc_4p6kCtyBEtNiycfZ2r07x3SvA_tjTcOef-jTR9njGBTnfDzhkkcrhsWfB6pbYBtnHcd1B2v_oE0b2GcP9GabQs_2kOsffgeuRBxBUwU_U4_YpzNWapJ62d75OuIY8OU75-DnHlXWwQnUX9eQfSTMBe_mMG9hMV4K3AAxEY?purpose=inline)
+
+[GitHub - roeticvampire/AiR-Mouse: An Android App coupled with a Windows PC Client, which uses the phone's Gyro sensors to control the mouse cursor on the PC](https://images.openai.com/static-rsc-4/xaCqXPmsja5LT1bKGoxmbApMrsQfho5I9LXwY10yq0EJBmjtgiM36eOAw2KDioq3-B2c9R2sio80T34lfVN7esv03xZCJfQtTg2ZQOTBQcDVJWe8Q5DoFsOqLyQpGeT7adzQbm5epQ3gx1MUxZ9LaPiRJlZd6SIAdG5DOaLhafI?purpose=inline)
+
+[4 приложения, которые сделают из смартфона беспроводную мышь](https://images.openai.com/static-rsc-4/CJlDueFvPAmeUAlyo-zeYMITbU-ZQeMNhJetEK4H6FHM_-Kt4oXMOEojECoRrNCGw6Wfo1UL_VksMpauu4E9vpUUERemai74YFDN5sJBORSU9a6WELsP18YUgS8fUsR3BnZ-TAxrGenIOuEPBBlf4rQSSbKBPM653EDvim5il68?purpose=inline)
+
+10
+
+| Feature            | Expected behaviour                   |
+| ------------------ | ------------------------------------ |
+| Precision Trackpad | Smooth cursor movement               |
+| Left Click         | Single tap                           |
+| Double Click       | Double tap                           |
+| Right Click        | Two-finger tap                       |
+| Drag & Drop        | Double tap and hold, then drag       |
+| Two-finger Scroll  | Vertical and horizontal              |
+| Edge Scroll        | Right-edge scrolling                 |
+| Pinch Gesture      | Optional zoom where host supports it |
+| Mouse Wheel        | HID wheel reports                    |
+| Pointer Speed      | Adjustable sensitivity               |
+| Acceleration       | Adjustable or disabled               |
+| Natural Scrolling  | Reversible direction                 |
+| Haptic Feedback    | Optional click feedback              |
+| Left-handed Mode   | Reverse control placement            |
+| Mouse Buttons      | Left, right, middle, back, forward   |
+
+### **B. Air Mouse — Gyroscope Control**
+
+[GitHub - roeticvampire/AiR-Mouse: An Android App coupled with a Windows PC Client, which uses the phone's Gyro sensors to control the mouse cursor on the PC](https://images.openai.com/static-rsc-4/xaCqXPmsja5LT1bKGoxmbApMrsQfho5I9LXwY10yq0EJBmjtgiM36eOAw2KDioq3-B2c9R2sio80T34lfVN7esv03xZCJfQtTg2ZQOTBQcDVJWe8Q5DoFsOqLyQpGeT7adzQbm5epQ3gx1MUxZ9LaPiRJlZd6SIAdG5DOaLhafI?purpose=inline)
+
+[github.com](https://github.com/roeticvampire/AiR-Mouse?utm_source=chatgpt.com)
+
+- Phone movement controls the PC cursor.
+- Gyroscope-based motion tracking.
+- Sensitivity and acceleration controls.
+- Motion smoothing and calibration.
+- Recenter cursor button.
+- Hold-to-move and toggle-to-move modes.
+- Adjustable dead zone.
+- Invert X/Y axis.
+- Pause motion detection automatically when inactive.
+- Gyroscope fallback to normal trackpad.
+
+### **C. Complete Keyboard**
+
+[Openterface KeyMod - Keyboard, Gamepad, and Shortcuts From Your Phone | Crowd Supply](https://images.openai.com/static-rsc-4/2Lt-vPYsxk6FvxwJHI9X6u0I1_w0kbE-yfmUI69zjnAqj7Tk_ExDv_JRY20AADeI23dA69ZwihFxmgVdkwdLJxDEfuT4tol9NTgPPAPX3JGQqB5kKMg0KrW99ZDSreDtT0ETMKo_ci6R7k5m_BUd8wmtt4WVBlvbBciJdgtLxyY?purpose=inline)
+
+[crowdsupply.com](https://www.crowdsupply.com/techxartisan/openterface-keymod/updates/keyboard-gamepad-and-shortcuts-from-your-phone?utm_source=chatgpt.com)
+
+- Full QWERTY keyboard.
+- Shift, Ctrl, Alt, Fn, Win/Cmd.
+- F1–F12.
+- Esc, Tab, Enter, Backspace, Delete.
+- Home, End, Insert.
+- Page Up and Page Down.
+- Arrow keys.
+- Numeric keypad.
+- Media controls.
+- Volume and mute.
+- Send text.
+- Clipboard text sending.
+- Custom keyboard layouts.
+- International keyboard support.
+- Bangla, English and other Unicode text support where host input mapping allows it.
+
+**Important:** HID keyboard reports and text entry are not identical. Unicode text, Bangla typing and some special characters need proper input-method handling or a dedicated Wi-Fi text protocol. We must test actual output instead of claiming every character works universally.
+
+### **D. PPT / Presentation Remote**
+
+[KeyMod | Wireless USB Multi-tool | Openterface](https://images.openai.com/static-rsc-4/3ZQ35l38tUTzWqLvLAhVTPx2FSRUEuh5HxdMJ_LQLg48LiGbENPM3hgzynxNrAIvwV9Epa4Q0nG1KSZv8UgsdzKrq8vgbWWZ5pxcyvMzy6-zA-hALP56khSQBF3uGxs63ASTCtyUN8jP7i_N8onl-ggjp62ybOHxAZJ4D-bbqnA?purpose=inline)
+
+[Fernsteuere PowerPoint mit dem Smartphone — PPTControl](https://images.openai.com/static-rsc-4/PwOGHHL-5g7uYVOlzJdQwbA5aJ6T302Ea71_xY2N0R-7tDi3pqaeclXb-pPr9BkLzolHIt1ThgTQDQqOjZOIv8NXSMt-nU52Cfq1rA7dld7c0GIezwI9ec6MPl41dfmLha6zVd_UlrMOHuom1x31LpAyny82MALoUC2iYY23D30?purpose=inline)
+
+[ScreenBrush | Draw on your screen](https://images.openai.com/static-rsc-4/tNriKmX6rETAvyj5eQH0Bvio6FlVLLA8DewEY2rsJ_Q2GSwy1NbqZcMGLJ9UmZukuTO3PJzfjzCjCvUSkfr2GzVWlEtavhqGykjTFCYg4juAIEucNuSJ1a4ejkKCVL1pyCzBssaUqLYk-DPNCyHxueJUVhSzrXRMCYAfhHdewoI?purpose=inline)
+
+11
+
+- Landscape full-screen presentation interface.
+- Huge Next and Previous buttons.
+- Start slideshow: F5.
+- Start from current slide: Shift + F5.
+- Black screen: B.
+- White screen: W.
+- Exit: Esc.
+- First slide and last slide.
+- Arrow navigation.
+- Timer with elapsed time.
+- Configurable presentation duration.
+- Vibration alerts at 5, 2 and 1 minutes.
+- Screen always-on option.
+- Presenter notes on phone.
+- Custom shortcut profiles.
+- Left/right-hand layout.
+- Accidental-touch protection.
+- Screen lock while presenting.
+
+Profiles should cover:
+
+- Microsoft PowerPoint
+- Google Slides
+- Apple Keynote
+- LibreOffice Impress
+- Prezi
+- Generic presentation applications
+
+For standard Bluetooth HID, the host application receives ordinary keyboard commands. Advanced live presenter notes or current-slide synchronization require an optional desktop integration.
+
+### **E. TV & Media Remote**
+
+[Universal TV Remote Control ▸](https://images.openai.com/static-rsc-4/WAsFykCpqZHU_90gvAlLUiVGy7xjs9dU73hyi0o3KU1LdrbanyVoYF4sdTipRh7ivmci8m5cUZ90YbI-5diBD8E4aNS-V4TOIggahvbr-Xn6g8JaolMDMDs-SrAJvGN973rvIZUOotZQKYHL-3xX2he4oH2gMiyFpJSsMzkyPdU?purpose=inline)
+
+[mwm.ai](https://mwm.ai/es/apps/universal-tv-remote-control/6759975770?utm_source=chatgpt.com)
+
+- D-pad: Up, Down, Left, Right.
+- OK / Enter.
+- Back and Home.
+- Play/Pause.
+- Previous/Next media.
+- Volume Up/Down.
+- Mute.
+- Menu.
+- Media seek.
+- Full-screen touchpad.
+- Gyroscope air mouse.
+- Keyboard input for TV search fields.
+- Navigation and scrolling.
+
+TV support must be capability-based. A television that supports generic Bluetooth keyboard/mouse input will work through HID. Proprietary infrared, vendor-specific TV commands and network APIs require separate adapters.
+
+### **F. Custom Shortcuts & Macro Studio**
+
+Users should be able to create their own buttons.
+
+Examples:
+
+| Shortcut       | Action                 |
+| -------------- | ---------------------- |
+| Ctrl+C         | Copy                   |
+| Ctrl+V         | Paste                  |
+| Ctrl+Z         | Undo                   |
+| Alt+Tab        | Switch window          |
+| Alt+F4         | Close window           |
+| Win+D          | Show desktop           |
+| Win+L          | Lock Windows           |
+| Ctrl+Shift+Esc | Task Manager           |
+| F11            | Full screen            |
+| Custom Macro   | Multiple key sequences |
+
+Additional functionality:
+
+- Unlimited user-created buttons.
+- Custom labels and icons.
+- Drag-and-drop arrangement.
+- Macro delays.
+- Key combinations.
+- Export/import profiles.
+- Separate profiles for PC, TV and presentation.
+
+Macro execution must have configurable limits and must never execute arbitrary operating-system commands through an unauthenticated network connection.
+
+### **G. Advanced PC Remote Control over Wi-Fi**
+
+This is where the app becomes more powerful than a standard Bluetooth mouse.
+
+[Top 5 best Android apps you must try in December 2025](https://images.openai.com/static-rsc-4/a-wHhHLyemJqTCX3Vq_RueCriUHq_u4QxsVvvMKghrLfQ0-6EQIeM4Rbl9Z0yeQ4UkhzGU3Y_42oNtWv7lkBX-9WkDdhLlgbiUjP3xE_5pvjpq5krgsjf4C23ff-RCW_LjNvDcpqCodQZ85pJl4L_EMNArvQAn4IlI1P_zkz37Q?purpose=inline)
+
+[true-tech.net](https://true-tech.net/top-5-best-android-apps-december-2025/?utm_source=chatgpt.com)
+
+| Feature            | Windows | macOS                | Linux                |
+| ------------------ | ------- | -------------------- | -------------------- |
+| Mouse & Keyboard   | Yes     | Yes                  | Yes                  |
+| Media controls     | Yes     | Yes                  | Yes                  |
+| Device information | Yes     | Yes                  | Yes                  |
+| App launching      | Yes     | Yes                  | Yes                  |
+| Window management  | Yes     | Limited/API-based    | Compositor-dependent |
+| Screen streaming   | Yes     | Permission-dependent | Permission-dependent |
+| Clipboard sync     | Yes     | Yes                  | Yes                  |
+| File transfer      | Yes     | Yes                  | Yes                  |
+| Power controls     | Yes     | Yes                  | Yes                  |
+| System volume      | Yes     | Yes                  | Yes                  |
+
+Additional PC features:
+
+1. Screen preview and remote viewing.
+2. Lock PC.
+3. Sleep, restart and shutdown with confirmation.
+4. Launch and close applications.
+5. Switch active windows.
+6. Clipboard synchronization.
+7. Secure file transfer.
+8. PC battery and system status.
+9. Monitor resolution information.
+10. Connection quality and latency display.
+11. Remote media playback control.
+12. Remote keyboard and mouse.
+13. Multiple monitor support.
+14. Remote screen scaling.
+15. Connection history and device management.
+
+Some operations require elevated operating-system permissions, explicit screen-recording consent or desktop accessibility permissions. The app must never silently bypass them.
+
+### **H. Connectivity & Device Management**
+
+**Connection dashboard**
+
+**Bluetooth HID**
+
+No PC app required
+
+**Wi-Fi LAN**
+
+Local PC receiver
+
+**Manual IP**
+
+Address and port
+
+**QR Pairing**
+
+Secure device pairing
+
+**Additional connectivity**
+
+- Bluetooth Classic HID.
+- Local Wi-Fi network.
+- Mobile hotspot.
+- Manual IPv4 address.
+- IPv6 where supported.
+- Automatic PC discovery using mDNS/DNS-SD.
+- QR-based secure pairing.
+- Saved device profiles.
+- Automatic reconnection.
+- Network-change detection.
+- Manual connection fallback.
+- Connection diagnostics.
+- Optional USB tethered network where the OS exposes a reachable network path.
+
+**Internet connectivity:** Internet is not necessary for local control. Remote control from outside the home network would require a separately designed secure VPN or encrypted relay service. It should not expose a raw control port to the public internet.
+
+### **I. Advanced customization**
+
+- Light and dark themes.
+- AMOLED black mode.
+- Glassmorphism interface.
+- Haptic intensity.
+- Trackpad size.
+- Keyboard size.
+- Button arrangement.
+- Gesture customization.
+- Layout editor.
+- Custom backgrounds.
+- Accent colors.
+- Language selection.
+- Battery-saving mode.
+- Low-latency mode.
+- Accessibility options.
+- Landscape and portrait layouts.
+
+### **J. Languages**
+
+Start with:
+
+1. English
+2. বাংলা
+3. Hindi
+4. Arabic
+5. Spanish
+6. French
+7. German
+8. Portuguese
+9. Japanese
+10. Korean
+11. Chinese
+12. Russian
+13. Turkish
+
+Language packs should be separate resources so additional translations can be added without changing the core application.
+
+## **৫. Security audit requirements — mandatory**
+
+A remote-control application is security-sensitive because it can send input to a computer and potentially perform privileged operations.
+
+These are the issues that must be checked and prevented.
+
+| Potential vulnerability     | Required protection                  |
+| --------------------------- | ------------------------------------ |
+| Unauthorized PC access      | QR pairing + mutual authentication   |
+| LAN packet interception     | TLS 1.3                              |
+| Replay attacks              | Nonces + sequence numbers            |
+| Brute-force pairing         | Rate limiting                        |
+| Malicious commands          | Strict command allowlist             |
+| Arbitrary command execution | Never expose a shell endpoint        |
+| IP spoofing                 | Cryptographic identity verification  |
+| Port exposure               | Bind to LAN interface only           |
+| Clipboard leakage           | Explicit clipboard permissions       |
+| File transfer abuse         | Size limits + path validation        |
+| Secret leakage              | Android Keystore                     |
+| Session hijacking           | Short-lived session credentials      |
+| Debug vulnerabilities       | Disable production debugging         |
+| Malicious APK updates       | Signed releases                      |
+| Data collection             | No analytics or telemetry by default |
+
+### **Additional protection**
+
+- No account requirement.
+- No cloud dependency for local functionality.
+- No unnecessary contacts, location or microphone permissions.
+- No hidden background screen recording.
+- No silent file access.
+- No unrestricted AccessibilityService usage.
+- No hardcoded passwords or API keys.
+- Secure deletion of temporary transfer files.
+- Disconnect immediately when the user presses Stop.
+- Emergency disconnect accessible from every control screen.
+- Revoke a paired PC from the phone.
+- Revoke the phone from the PC.
+- Security event log without storing typed passwords or sensitive text.
+
+For Wi-Fi, use an audited encrypted protocol rather than inventing cryptography. Beckon is a useful reference because its public repository describes Noise-based end-to-end encryption and a Rust desktop server.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+## **৬. Recommended development architecture**
+
+আমার recommendation: Android app Kotlin + Jetpack Compose এবং desktop receiver Rust দিয়ে তৈরি করা।
+
+**AIR MOUSE — System Architecture**
+
+**Android Application**
+
+Kotlin · Jetpack Compose · Android 9+
+
+Mouse / Keyboard / PPT / TV / Settings
+
+**Bluetooth Module**
+
+BluetoothHidDevice
+
+Serverless
+
+**Network Module**
+
+Encrypted LAN
+
+QR / IP / Discovery
+
+**Unified Input Engine**
+
+Mouse · Keyboard · Media · Macros · Gestures
+
+**Optional Desktop Receiver**
+
+Rust · Windows · macOS · Linux
+
+Input injection · Screen · Clipboard · Files
+
+### **Technology stack**
+
+| Component        | Technology                                             |
+| ---------------- | ------------------------------------------------------ |
+| Android language | Kotlin                                                 |
+| UI               | Jetpack Compose + Material 3                           |
+| Minimum Android  | Android 9 (API 28)                                     |
+| Bluetooth        | Android Bluetooth HID Device API                       |
+| Networking       | UDP discovery + secure TCP/QUIC or WebSocket transport |
+| Security         | TLS 1.3 / audited Noise protocol                       |
+| Desktop server   | Rust                                                   |
+| Windows input    | Win32 SendInput                                        |
+| macOS input      | CoreGraphics / approved permissions                    |
+| Linux input      | uinput / compositor-specific APIs                      |
+| Database         | Room                                                   |
+| Preferences      | DataStore                                              |
+| Background tasks | Lifecycle-aware services                               |
+| Testing          | JUnit, Compose UI tests, integration tests             |
+
+The Android Bluetooth HID API must be tested against the actual manufacturer's firmware, not just the Android version. Its application registration lifecycle and Bluetooth permissions must be handled correctly.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers+1
+
+
+
+## **৭. Bugs and failure cases that must be fixed**
+
+These are the required audit targets, not claims that I have already found these bugs in your unpublished source code.
+
+| Bug scenario                  | Required fix                              |
+| ----------------------------- | ----------------------------------------- |
+| Cursor jumps suddenly         | Motion smoothing and delta calibration    |
+| Mouse moves too slowly        | Adjustable sensitivity                    |
+| Two-finger scrolling fails    | Gesture conflict handling                 |
+| Drag gets stuck               | Guaranteed button-release on cancellation |
+| Keyboard sends duplicate keys | Key-state tracking                        |
+| Modifier remains pressed      | Release all held keys on disconnect       |
+| Bluetooth disconnects         | Reconnection state machine                |
+| Pairing fails on some phones  | Firmware capability detection             |
+| Wi-Fi changes IP              | Re-discovery and reconnection             |
+| Wrong PC receives commands    | Verify paired device identity             |
+| TV ignores special keys       | Capability-based key mapping              |
+| Gyroscope drifts              | Calibration and recenter                  |
+| Battery drains                | Sensor lifecycle management               |
+| PPT buttons activate twice    | Debounce and input acknowledgement        |
+| PC receiver crashes           | Graceful restart and error logging        |
+| Network packet arrives twice  | Sequence-based deduplication              |
+
+### **Required automated tests**
+
+- 100,000 mouse movement events without crash.
+- 10,000 keyboard press/release cycles.
+- Repeated Bluetooth disconnect/reconnect.
+- Wi-Fi loss and restoration.
+- Invalid and oversized network packets.
+- Unauthorized pairing attempts.
+- Macro cancellation.
+- Rapid touch gestures.
+- Background/foreground lifecycle.
+- Screen rotation.
+- Low battery.
+- PC sleep and wake.
+- Receiver restart.
+- Multiple paired devices.
+- Accessibility and permission denial.
+
+No release should be marked complete until critical tests pass on real hardware.
+
+## **৮. PC receiver: no-install requirement**
+
+This is an important part of your requirement.
+
+**Windows portable receiver**
+
+**AirMouse-Server.exe**
+
+Portable executable · No installer
+
+Recommended
+
+- Download once.
+- Double-click to run.
+- Display QR code and IP address.
+- Pair your Android phone.
+- Control the PC.
+- Close the receiver to stop remote access.
+- Optional startup with Windows.
+
+The portable receiver should not require administrator privileges for ordinary mouse and keyboard operation. Some advanced functions may need additional permissions.
+
+For Bluetooth HID, this receiver must never be required.
+
+For macOS and Linux, build equivalent portable or native receiver packages. A single Windows EXE cannot run natively on all three operating systems.
+
+## **৯. Development roadmap**
+
+1. **Phase 1 — Bluetooth HID Core**
+   - Hardware compatibility checker.
+   - Bluetooth pairing.
+   - Mouse and keyboard.
+   - Trackpad gestures.
+   - Connection lifecycle.
+2. **Phase 2 — Advanced Input**
+   - Gyroscope air mouse.
+   - Numeric keypad.
+   - Custom shortcuts.
+   - Macro studio.
+   - Media controls.
+3. **Phase 3 — Presentation & TV**
+   - PPT clicker.
+   - Presentation timer.
+   - TV remote.
+   - Media navigation.
+   - Device profiles.
+4. **Phase 4 — Wi-Fi Remote**
+   - Rust desktop receiver.
+   - QR pairing.
+   - Manual IP connection.
+   - Secure input protocol.
+   - Device discovery.
+5. **Phase 5 — Advanced PC Management**
+   - Clipboard.
+   - File transfer.
+   - Screen streaming.
+   - Application/window controls.
+   - Power management.
+6. **Phase 6 — Security & Optimization**
+   - Security audit.
+   - Penetration testing.
+   - Performance optimization.
+   - Battery optimization.
+   - Multi-device testing.
+7. **Phase 7 — Final Release**
+   - Release APK.
+   - Windows portable EXE.
+   - macOS and Linux builds.
+   - Documentation.
+   - Installation and troubleshooting guide.
+
+## **১০. Master development prompt**
+
+নিচের prompt-টি তোমার development AI/agent-কে দিতে পারবে। এটি শুধু UI তৈরি করার নির্দেশ নয়; সম্পূর্ণ working product তৈরির নির্দেশ।
+
+# PROJECT: AIRMOUSE — UNIVERSAL WIRELESS INPUT & REMOTE CONTROL PLATFORM
+
+## PROJECT OBJECTIVE
+
+Build a complete, production-quality Android application that transforms an Android smartphone into a universal Bluetooth HID mouse, keyboard, multi-touch trackpad, gyroscope air mouse, presentation remote, media controller and smart TV remote.
+
+The application must support two primary operating modes:
+
+1. SERVERLESS BLUETOOTH HID — No PC application, driver, installer, receiver, internet or Wi-Fi required.
+2. SECURE WI-FI REMOTE — An optional portable desktop receiver for advanced remote-PC features.
+
+The application must work without requiring paid services, subscriptions, proprietary cloud infrastructure or unnecessary accounts.
+
+## 1. ANDROID APPLICATION
+
+- Kotlin.
+- Jetpack Compose.
+- Material 3.
+- Minimum Android 9 / API 28.
+- Modular architecture.
+- MVVM or clean architecture.
+- Room and DataStore.
+- Lifecycle-aware background processing.
+- Adaptive phone and tablet UI.
+- Support portrait and landscape.
+
+## 2. BLUETOOTH HID ENGINE
+
+Implement the official Android BluetoothHidDevice API.
+
+Create a proper composite HID implementation supporting:
+
+- Mouse.
+- Keyboard.
+- Media controls.
+- Consumer control.
+- Standard navigation keys.
+- Numeric keypad.
+
+Requirements:
+
+- Detect Bluetooth HID Device firmware support.
+- Check Android version and permissions.
+- Handle profile registration and unregistration.
+- Handle pairing and connection callbacks.
+- Track active HID host.
+- Implement proper HID report descriptors.
+- Maintain correct button and key states.
+- Release all pressed keys and mouse buttons after cancellation or disconnection.
+- Prevent duplicate key events.
+- Handle Bluetooth disabled, unavailable and disconnected states.
+- Implement reconnect and recovery logic.
+- Never claim compatibility without a successful capability check.
+
+No PC companion software must be necessary for standard Bluetooth HID operation.
+
+## 3. TRACKPAD ENGINE
+
+Implement:
+
+- One-finger pointer movement.
+- Single-tap left-click.
+- Double-tap.
+- Two-finger right-click.
+- Two-finger vertical scrolling.
+- Horizontal scrolling.
+- Drag and drop.
+- Right-edge scrolling.
+- Configurable pointer speed.
+- Configurable acceleration.
+- Natural scrolling.
+- Left-handed mode.
+- Haptic feedback.
+- Adjustable trackpad size.
+- Pointer smoothing.
+- Gesture cancellation.
+- Multi-touch conflict prevention.
+
+## 4. AIR MOUSE
+
+Implement gyroscope-based pointer control.
+
+Include:
+
+- Calibration.
+- Recenter.
+- Adjustable sensitivity.
+- Adjustable dead zone.
+- Motion smoothing.
+- X/Y inversion.
+- Hold-to-move mode.
+- Toggle-to-move mode.
+- Automatic sensor suspension.
+- Gyroscope availability detection.
+- Trackpad fallback.
+
+Use gyroscope and rotation-vector sensor data appropriately. Avoid uncorrected sensor integration that causes uncontrolled drift.
+
+## 5. COMPLETE KEYBOARD
+
+Create a full virtual keyboard with:
+
+- QWERTY.
+- Shift, Ctrl, Alt, Fn, Win and Cmd.
+- F1–F12.
+- Navigation keys.
+- Home, End, Insert, Delete.
+- Page Up and Page Down.
+- Numeric keypad.
+- Media keys.
+- Volume and mute.
+- Text sending.
+- Unicode input support through appropriate connection adapters.
+- Bangla and international input support where technically possible.
+- Custom layouts.
+
+Implement reliable key-down/key-up reporting and proper modifier-state handling.
+
+## 6. PRESENTATION REMOTE
+
+Implement a full-screen landscape presentation interface.
+
+Include:
+
+- Previous slide.
+- Next slide.
+- F5.
+- Shift+F5.
+- B for black screen.
+- W for white screen.
+- Esc.
+- First slide.
+- Last slide.
+- Presentation timer.
+- Configurable duration.
+- Vibration warnings.
+- Screen-on mode.
+- Presenter notes.
+- Custom key mappings.
+- PowerPoint profile.
+- Google Slides profile.
+- Keynote profile.
+- LibreOffice Impress profile.
+- Prezi profile.
+- Generic profile.
+
+Standard presentation controls must work through Bluetooth HID without a PC application.
+
+Advanced live slide and notes synchronization must use an explicitly paired optional desktop integration.
+
+## 7. SMART TV REMOTE
+
+Include:
+
+- Directional navigation.
+- OK and Enter.
+- Back and Home.
+- Play and Pause.
+- Previous and Next.
+- Volume controls.
+- Mute.
+- Menu.
+- Media seek.
+- Keyboard input.
+- Touchpad.
+- Gyroscope air mouse.
+
+Use standard HID commands wherever possible. Implement separate vendor-specific network adapters only when supported and documented.
+
+## 8. SHORTCUT AND MACRO ENGINE
+
+Support user-defined shortcuts and macros.
+
+Examples:
+
+- Ctrl+C.
+- Ctrl+V.
+- Ctrl+Z.
+- Alt+Tab.
+- Alt+F4.
+- Win+D.
+- Win+L.
+- Ctrl+Shift+Esc.
+
+Provide:
+
+- Custom buttons.
+- Labels and icons.
+- Key combinations.
+- Configurable delays.
+- Drag-and-drop layouts.
+- Export/import profiles.
+- Macro validation.
+- Cancellation.
+- Execution limits.
+
+Do not provide unauthenticated arbitrary shell execution.
+
+## 9. WI-FI AND IP REMOTE
+
+Build an optional desktop receiver using Rust.
+
+Support:
+
+- Windows.
+- macOS.
+- Linux.
+
+Networking:
+
+- Local network discovery.
+- mDNS/DNS-SD.
+- QR pairing.
+- Manual IPv4 and IPv6 connection where supported.
+- Manual port.
+- Mobile hotspot.
+- Network change detection.
+- Automatic reconnection.
+- Connection diagnostics.
+- Encrypted communication.
+- Device identity verification.
+- Multiple paired devices.
+
+Use a reviewed cryptographic protocol. Prefer TLS 1.3 or a correctly implemented audited Noise protocol.
+
+Do not expose unauthenticated remote-control endpoints.
+
+## 10. OPTIONAL DESKTOP FEATURES
+
+Implement platform-specific modules for:
+
+- Mouse and keyboard injection.
+- System media controls.
+- Clipboard synchronization.
+- Secure file transfer.
+- Screen streaming.
+- Application launching.
+- Window management.
+- System information.
+- Battery information.
+- Monitor information.
+- Lock screen.
+- Sleep, restart and shutdown with explicit confirmation.
+
+Respect operating-system security permissions and user consent.
+
+## 11. PORTABLE PC RECEIVER
+
+Provide:
+
+- Windows standalone executable.
+- No mandatory installer.
+- No mandatory administrator access for basic operation.
+- QR pairing.
+- IP and port display.
+- Connection status.
+- Paired device management.
+- Stop/disconnect control.
+- Secure local configuration.
+- Clean shutdown.
+
+Provide equivalent supported native or portable packages for macOS and Linux.
+
+Bluetooth HID mode must never depend on this receiver.
+
+## 12. SECURITY
+
+Implement:
+
+- Mutual device authentication.
+- Secure QR pairing.
+- TLS 1.3 or audited Noise protocol.
+- Anti-replay sequence numbers.
+- Rate limiting.
+- Input validation.
+- Secure secret storage.
+- Session expiration.
+- Permission minimization.
+- File path validation.
+- File size limits.
+- No shell injection.
+- No hardcoded secrets.
+- No unauthenticated control endpoints.
+- No hidden data collection.
+- No silent screen recording.
+- Secure release signing.
+- Dependency vulnerability scanning.
+- Security regression testing.
+
+## 13. PRIVACY
+
+- No account requirement.
+- No mandatory cloud service.
+- No analytics by default.
+- No advertising SDK.
+- No unnecessary permissions.
+- No uploading typed text.
+- No storing passwords or sensitive clipboard contents.
+- Local-only pairing information.
+- User-controlled data deletion.
+
+## 14. USER INTERFACE
+
+Create a premium, modern, minimal interface.
+
+Main navigation:
+
+1. Home.
+2. Trackpad.
+3. Keyboard.
+4. Air Mouse.
+5. Presentation.
+6. TV Remote.
+7. Shortcuts.
+8. PC Remote.
+9. Devices.
+10. Settings.
+
+Include:
+
+- Connection dashboard.
+- Bluetooth and Wi-Fi indicators.
+- Paired device cards.
+- Active device selection.
+- Connection troubleshooting.
+- Theme customization.
+- Haptic settings.
+- Sensor calibration.
+- Accessibility.
+- Battery optimization.
+- Language selection.
+- Emergency disconnect.
+
+Avoid unnecessary visual effects that reduce responsiveness.
+
+## 15. TESTING
+
+Create automated unit, UI, integration and security tests.
+
+Test:
+
+- HID profile availability.
+- Pairing and reconnecting.
+- Mouse accuracy.
+- Keyboard reporting.
+- Modifier release.
+- Multi-touch gestures.
+- Gyroscope stability.
+- Presentation shortcuts.
+- TV compatibility.
+- Wi-Fi discovery.
+- QR authentication.
+- Invalid network packets.
+- Replay attacks.
+- File transfer security.
+- Screen streaming permissions.
+- PC sleep/wake.
+- Receiver restart.
+- Multiple device switching.
+- Battery consumption.
+- Low-memory devices.
+
+Test on physical Android devices and actual Windows, macOS, Linux and supported TV hardware.
+
+## 16. QUALITY REQUIREMENTS
+
+- No fake functionality.
+- No placeholder buttons.
+- No simulated connection status.
+- No incomplete modules presented as finished.
+- No hardcoded IP addresses.
+- No unhandled exceptions.
+- No stuck mouse buttons.
+- No stuck keyboard modifiers.
+- No duplicate input events.
+- No insecure network defaults.
+- No memory leaks.
+- No unnecessary background services.
+
+## 17. BUILD AND RELEASE
+
+Deliver:
+
+1. Complete Android Studio source project.
+2. Debug APK.
+3. Signed release APK.
+4. Windows portable receiver.
+5. macOS receiver.
+6. Linux receiver.
+7. Setup documentation.
+8. Troubleshooting guide.
+9. Architecture documentation.
+10. Security audit report.
+11. Test report.
+12. Known limitations.
+13. Reproducible build instructions.
+
+Use free and open-source dependencies wherever possible.
+
+## FINAL EXECUTION INSTRUCTION
+
+First inspect the existing project and its source code if available.
+
+Do not overwrite working functionality without understanding it.
+
+Prepare an implementation plan, inspect dependencies and licenses, implement each subsystem, compile, test, diagnose failures, fix bugs and repeat until all required acceptance tests pass.
+
+If a feature is not supported by an operating system or hardware, report the limitation honestly and provide a safe fallback.
+
+The final product must be a genuine universal wireless input and remote-control platform, not merely a visual prototype.
+
+## **১১. My final recommendation**
+
+তোমার অ্যাপের সবচেয়ে শক্তিশালী দিক হবে এই তিনটি বিষয়:
+
+1. **Bluetooth HID:** PC-তে কোনো সফটওয়্যার ছাড়াই mouse, keyboard ও presentation control।
+2. **Wi-Fi Remote:** ঐচ্ছিক portable receiver দিয়ে advanced PC management।
+3. **Hybrid Connection:** একই অ্যাপ থেকে Bluetooth এবং Wi-Fi-এর সুবিধা পাওয়া।
+
+তবে একটি গুরুত্বপূর্ণ কাজ এখনো বাকি: তোমার নিজের অ্যাপের source code পরীক্ষা করা। তুমি এখনো এখানে AirMouse-এর GitHub repository, Android Studio project বা ZIP দাওনি। তাই প্রকৃত code-level bug audit, dependency vulnerability audit এবং bug fix সম্পন্ন হয়েছে—এমন দাবি করা যাবে না।
+
+## **১২. এখন একটি সিদ্ধান্ত প্রয়োজন**
+
+**কীভাবে AirMouse তৈরি করতে চাও?**
+
+**1. Project foundation**
+
+একেবারে নতুন Android project তৈরি করব
+
+আগের কোনো project-এর মধ্যে feature যোগ করব
+
+**2. Target devices**
+
+Windows + macOS + Linux + Smart TV
+
+Windows PC + Laptop প্রথমে
+
+PC + Smart TV প্রথমে
+
+**3. Default connection**
+
+Hybrid — Bluetooth + Wi-Fi (recommended)
+
+Bluetooth only — no PC software
+
+Wi-Fi only — portable PC receiver
+
+Confirm development setup
+
+আমার পছন্দ: নতুন project, সব supported platform, এবং Hybrid connection।

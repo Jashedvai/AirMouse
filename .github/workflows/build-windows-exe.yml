@@ -1,0 +1,23 @@
+name: Build AirMouse Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'desktop/windows/**'
+      - '.github/workflows/build-windows-exe.yml'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build AirMouseReceiver.exe
+        working-directory: desktop/windows
+        run: cargo build --release
+      - name: Upload AirMouseReceiver.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: AirMouseReceiver-windows-x64
+          path: desktop/windows/target/release/AirMouseReceiver.exe

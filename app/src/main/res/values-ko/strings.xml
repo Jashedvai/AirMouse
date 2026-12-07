@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">AirMouse</string>
+    <string name="copyright_notice">© 2026 Jashed</string>
+    <string name="tab_overview">개요</string>
+    <string name="tab_trackpad">트랙패드</string>
+    <string name="tab_keyboard">키보드</string>
+    <string name="tab_present">발표</string>
+    <string name="tab_devices">기기</string>
+    <string name="title_overview">개요</string>
+    <string name="title_settings">설정</string>
+    <string name="status_offline">오프라인</string>
+    <string name="action_stop_release">중지</string>
+</resources>

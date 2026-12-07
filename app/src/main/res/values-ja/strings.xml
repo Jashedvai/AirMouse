@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">AirMouse</string>
+    <string name="copyright_notice">© 2026 Jashed</string>
+    <string name="tab_overview">概要</string>
+    <string name="tab_trackpad">トラックパッド</string>
+    <string name="tab_keyboard">キーボード</string>
+    <string name="tab_present">プレゼン</string>
+    <string name="tab_devices">デバイス</string>
+    <string name="title_overview">概要</string>
+    <string name="title_settings">設定</string>
+    <string name="status_offline">オフライン</string>
+    <string name="action_stop_release">停止</string>
+</resources>

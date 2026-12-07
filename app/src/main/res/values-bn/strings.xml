@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">AirMouse</string>
+    <string name="copyright_notice">© 2026 Jashed</string>
+    <string name="tab_overview">সংক্ষিপ্তসার</string>
+    <string name="tab_trackpad">ট্র্যাকপ্যাড</string>
+    <string name="tab_keyboard">কীবোর্ড</string>
+    <string name="tab_present">প্রেজেন্টেশন</string>
+    <string name="tab_devices">ডিভাইস</string>
+    <string name="title_overview">সংক্ষিপ্তসার</string>
+    <string name="title_trackpad">ট্র্যাকপ্যাড</string>
+    <string name="title_keyboard">কীবোর্ড</string>
+    <string name="title_air_mouse">এয়ার মাউস</string>
+    <string name="title_presentation">প্রেজেন্টেশন</string>
+    <string name="title_tv_remote">টিভি রিমোট</string>
+    <string name="title_shortcuts">শর্টকাট</string>
+    <string name="title_pc_remote">পিসি রিমোট</string>
+    <string name="title_devices">ডিভাইস</string>
+    <string name="title_settings">সেটিংস</string>
+    <string name="status_offline">অফলাইন</string>
+    <string name="status_connecting">সংযুক্ত হচ্ছে</string>
+    <string name="status_connected_bt">Bluetooth HID দ্বারা সংযুক্ত</string>
+    <string name="status_connected_wifi">Wi-Fi দ্বারা সংযুক্ত</string>
+    <string name="action_stop_release">থামান</string>
+    <string name="action_connect">সংযুক্ত করুন</string>
+    <string name="action_disconnect">বিচ্ছিন্ন করুন</string>
+</resources>

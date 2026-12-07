@@ -1,0 +1,6 @@
+{
+  "name": "AirMouse",
+  "description": "Universal Bluetooth HID and Wi-Fi wireless mouse, keyboard, trackpad, gyroscope air mouse, presentation, and TV remote controller.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">AirMouse</string>
+    <string name="copyright_notice">© 2026 Jashed</string>
+    <string name="tab_overview">Обзор</string>
+    <string name="tab_trackpad">Трекпад</string>
+    <string name="tab_keyboard">Клавиатура</string>
+    <string name="tab_present">Презентация</string>
+    <string name="tab_devices">Устройства</string>
+    <string name="title_overview">Обзор</string>
+    <string name="title_settings">Настройки</string>
+    <string name="status_offline">Не в сети</string>
+    <string name="action_stop_release">Стоп</string>
+</resources>
